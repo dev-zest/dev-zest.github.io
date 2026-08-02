@@ -43,6 +43,7 @@
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./assets/profile-avatar.jpg" />
     <link rel="stylesheet" href="./styles.css" />
+    <script src="./analytics.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#top">본문으로 바로가기</a>
@@ -617,6 +618,23 @@
         </div>
         <article class="writing-card">
           <div class="writing-meta">
+            <span>03</span>
+            <time datetime="2026-08-02">2026.08.02</time>
+          </div>
+          <div class="writing-copy">
+            <p>Product Architecture</p>
+            <h3>반복되는 데이터 변경을 배포에서 분리하기</h3>
+            <p>
+              처음에는 단순했던 관리 방식도 데이터의 변경 주기가 달라지면 다시 검토할
+              필요가 있었습니다.
+            </p>
+          </div>
+          <a class="writing-link" href="./writing/separate-data-from-deployment.html">
+            글 읽기 <span aria-hidden="true">→</span>
+          </a>
+        </article>
+        <article class="writing-card">
+          <div class="writing-meta">
             <span>02</span>
             <time datetime="2026-07-20">2026.07.20</time>
           </div>
@@ -672,9 +690,20 @@
             </div>
             <div class="footer-links">
               <a href="mailto:soos7165@gmail.com">Email</a>
+              <a
+                href="https://www.linkedin.com/in/jin-seok-im-97a4b22ab/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn<span class="sr-only"> (새 창)</span>
+              </a>
               <a href="https://github.com/dev-zest" target="_blank" rel="noopener noreferrer">
                 GitHub<span class="sr-only"> (새 창)</span>
               </a>
+            </div>
+            <div class="footer-meta">
+              <span>© 2026 JSIM</span>
+              <button type="button" data-open-analytics-settings>분석 설정</button>
             </div>
           </footer>
         </div>
