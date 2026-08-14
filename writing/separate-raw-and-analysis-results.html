@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="연구 단계에서 달라질 수 있는 분석 수식을 제품에 담기 위해 평가 원본과 분석 결과를 분리한 경험을 다룹니다."
+    />
+    <meta name="author" content="JSIM" />
+    <meta name="theme-color" content="#123d37" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta
+      property="og:url"
+      content="https://dev-zest.github.io/writing/separate-raw-and-analysis-results.html"
+    />
+    <meta
+      property="og:title"
+      content="연구용 원본과 제품의 분석 결과를 분리한 이유 | JSIM"
+    />
+    <meta
+      property="og:description"
+      content="평가 원본은 보존해야 하는 기록이었지만, 분석 결과는 연구 과정에서 다시 만들어질 수 있는 값이었습니다."
+    />
+    <meta
+      property="og:image"
+      content="https://dev-zest.github.io/assets/og/raw-analysis-results-og.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="연구용 원본과 제품의 분석 결과를 분리한 이유"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:image"
+      content="https://dev-zest.github.io/assets/og/raw-analysis-results-og.png"
+    />
+    <title>연구용 원본과 제품의 분석 결과를 분리한 이유 | JSIM</title>
+    <link
+      rel="canonical"
+      href="https://dev-zest.github.io/writing/separate-raw-and-analysis-results.html"
+    />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../styles.css" />
+    <script src="../analytics.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#article">본문으로 바로가기</a>
+    <header class="site-header" aria-label="상단 내비게이션">
+      <a class="brand" href="../index.html">JSIM</a>
+      <nav class="nav" aria-label="페이지 섹션">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#writing">Writing</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="article" class="article-page" tabindex="-1">
+      <a class="article-back" href="../index.html#writing">← Writing으로 돌아가기</a>
+
+      <article>
+        <header class="article-header">
+          <span class="article-category">Research Systems / 04</span>
+          <h1 class="article-title">연구용 원본과 제품의 분석 결과를 분리한 이유</h1>
+          <p class="article-lead">
+            평가 원본은 보존해야 하는 기록이었지만, 분석 결과는 연구 과정에서 다시
+            만들어질 수 있는 값이었습니다. 두 데이터가 달라지는 시점에 맞춰 저장과
+            처리 흐름을 나누었습니다.
+          </p>
+          <time class="article-date" datetime="2026-08-16">2026.08.16</time>
+        </header>
+
+        <div class="article-body">
+          <p>
+            분석 결과는 평가 원본에서 만들어지지만, 두 데이터를 같은 것으로 보기는
+            어려웠습니다. 특히 분석 수식이 아직 검토 중이라면 원본은 유지하면서 결과를
+            다시 계산할 수 있어야 했습니다.
+          </p>
+
+          <p>
+            Phenokeyoh의 인지평가 백엔드를 개발하면서 평가 원본과 분석 결과를 분리해
+            저장했습니다. 처음에는 비동기 분석을 처리하기 위한 구조였지만, 연구와 제품
+            개발을 함께 진행하는 과정에서도 이 분리가 필요했습니다.
+          </p>
+
+          <h2>분석 결과가 아직 확정되지 않은 상태</h2>
+
+          <p>
+            인지평가가 제출되면 사용자가 수행한 문항과 반응에 대한 원본 데이터가
+            만들어집니다. 제품에서는 이 원본에 수식을 적용해 지표와 분석 결과를 제공해야
+            했습니다.
+          </p>
+
+          <p>
+            하지만 당시에는 분석 수식이 완전히 확정된 상태가 아니었습니다. 연구원이 실제
+            평가 결과를 확인하면서 수식이 의도한 값을 만드는지 검토해야 했고, 검토 과정에서
+            계산 방식이 달라질 가능성도 있었습니다.
+          </p>
+
+          <p>
+            분석 수식이 확정될 때까지 제품 개발을 미룰 수는 없었습니다. 현재의 수식으로
+            결과를 제공하면서도, 이후 수식이 달라졌을 때 같은 평가를 다시 분석할 수 있는
+            구조가 필요했습니다.
+          </p>
+
+          <h2>평가 원본과 분석 결과를 나누어 저장하기</h2>
+
+          <p>
+            평가 원본은 사용자가 실제로 수행한 기록이었습니다. 반면 분석 결과는 그 원본에
+            현재의 수식을 적용해 만들어진 값이었습니다.
+          </p>
+
+          <p>
+            두 데이터는 같은 평가에 속하지만 변경되는 이유가 달랐습니다. 평가 원본은 그대로
+            보존해야 했고, 분석 결과는 연구 과정에서 다시 만들어질 수 있었습니다.
+          </p>
+
+          <p>
+            그래서 사용자가 평가를 제출하면 원본 데이터를 먼저 저장했습니다. 저장된 평가의
+            식별자와 함께 분석 worker를 비동기로 호출하고, 응답이 오면 분석 결과를 별도로
+            갱신하도록 구성했습니다.
+          </p>
+
+          <p>
+            이 구조에서는 분석 방식이 달라져도 평가 원본까지 변경할 필요가 없었습니다. 현재
+            결과를 확정된 원본처럼 취급하지 않고, 다시 계산할 수 있는 값으로 다룰 수
+            있었습니다.
+          </p>
+
+          <h2>연구와 제품이 같은 원본을 사용하는 방법</h2>
+
+          <p>
+            연구원은 필요할 때 평가 원본을 바탕으로 Python에서 수식을 직접 검토할 수
+            있었습니다. 제품에서는 같은 원본을 분석 worker에 전달해 사용자에게 보여줄
+            결과를 만들었습니다.
+          </p>
+
+          <p>
+            연구와 제품은 사용하는 도구와 작업 속도가 달랐습니다. 연구에서는 여러 계산
+            방식을 빠르게 비교할 수 있어야 했고, 제품에서는 정해진 요청을 안정적으로
+            처리하고 결과를 저장해야 했습니다.
+          </p>
+
+          <p>
+            평가 원본을 중심에 두고 분석 결과를 분리하면서 두 흐름이 같은 데이터를 기준으로
+            움직일 수 있었습니다. 연구 과정에서 수식이 달라져도 사용자가 평가를 다시
+            수행하도록 요청할 필요 없이 기존 원본으로 결과를 다시 확인할 수 있었습니다.
+          </p>
+
+          <h2>실패 이후에도 다시 분석할 수 있게 하기</h2>
+
+          <p>
+            분석 worker는 별도의 시스템으로 동작했기 때문에 호출이 항상 성공한다고 가정하기
+            어려웠습니다. 원본을 먼저 저장해두면 분석이 실패하더라도 사용자가 제출한
+            평가까지 잃지는 않았습니다.
+          </p>
+
+          <p>
+            어드민에서는 분석 실패 여부를 확인할 수 있게 했습니다. 운영자가 특정 평가를
+            직접 선택해 재분석을 실행할 수도 있었습니다.
+          </p>
+
+          <p>
+            이 재분석 기능은 실패한 작업을 복구할 때만 사용되는 것은 아니었습니다. 연구원의
+            검토를 거쳐 수식이 변경됐을 때도 같은 원본으로 결과를 다시 계산하는 데 사용할 수
+            있었습니다.
+          </p>
+
+          <p class="article-note">
+            재분석은 실패한 작업을 다시 실행하는 기능이면서, 확정되지 않은 분석 수식을 실제
+            데이터로 검토하기 위한 기능이기도 했습니다.
+          </p>
+
+          <p>
+            모든 분석 기준이 확정된 뒤에만 제품을 만들 수 있는 것은 아니었습니다. 연구와
+            제품 개발이 함께 진행되는 경우에는 현재의 분석 결과가 이후에도 그대로 유지될
+            것이라고 가정하기 어려웠습니다.
+          </p>
+
+          <ul>
+            <li>다시 얻기 어려운 평가 원본</li>
+            <li>수식에 따라 달라질 수 있는 분석 결과</li>
+            <li>분석의 성공과 실패 상태</li>
+            <li>운영자가 다시 처리할 수 있는 재분석 기능</li>
+          </ul>
+
+          <p>
+            평가 원본과 분석 결과를 분리한 것은 저장 구조만의 문제가 아니었습니다. 연구원이
+            분석 방법을 검토하는 과정과 제품이 결과를 제공하는 과정을 함께 이어가기 위한
+            선택에 가까웠습니다.
+          </p>
+
+          <p>
+            분석 로직이 바뀔 가능성을 없애기보다, 바뀌더라도 같은 원본에서 다시 시작할 수
+            있게 만드는 편이 연구 단계의 불확실성을 제품 안에서 다루는 데 도움이 됐습니다.
+          </p>
+        </div>
+
+        <footer class="article-footer">
+          <p>만들면서 생긴 질문과 판단을 기록합니다. 상황에 따라 다른 답이 있을 수 있습니다.</p>
+          <a href="./separate-data-from-deployment.html">
+            이전 글: 반복되는 데이터 변경을 배포에서 분리하기 →
+          </a>
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>
