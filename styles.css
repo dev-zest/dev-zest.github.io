@@ -776,6 +776,28 @@ h3 {
   font-size: clamp(26px, 3vw, 38px);
 }
 
+.writing-title-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+  transition:
+    color 160ms ease,
+    text-decoration-color 160ms ease;
+}
+
+.writing-title-link:hover {
+  color: var(--accent-dark);
+  text-decoration-color: currentColor;
+}
+
+.writing-title-link:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
 .writing-copy > p:last-child {
   margin-bottom: 0;
   color: var(--muted);
