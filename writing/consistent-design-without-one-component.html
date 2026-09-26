@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="기능별로 화면을 만들며 디자인 기준이 달라졌던 경험과, 디자인을 맞추려다 동작을 하나의 컴포넌트에 모았던 경험을 기록했습니다."
+    />
+    <meta name="author" content="JSIM" />
+    <meta name="theme-color" content="#123d37" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta
+      property="og:url"
+      content="https://dev-zest.github.io/writing/consistent-design-without-one-component.html"
+    />
+    <meta
+      property="og:title"
+      content="일관된 디자인이 하나의 컴포넌트에서 나오지는 않았다 | JSIM"
+    />
+    <meta
+      property="og:description"
+      content="기능별 화면을 만들며 달라진 디자인 기준과, 같은 디자인을 유지하려다 한곳에 모인 동작을 돌아봤습니다."
+    />
+    <meta
+      property="og:image"
+      content="https://dev-zest.github.io/assets/og/consistent-design-components-og.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="일관된 디자인이 하나의 컴포넌트에서 나오지는 않았다"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:image"
+      content="https://dev-zest.github.io/assets/og/consistent-design-components-og.png"
+    />
+    <title>일관된 디자인이 하나의 컴포넌트에서 나오지는 않았다 | JSIM</title>
+    <link
+      rel="canonical"
+      href="https://dev-zest.github.io/writing/consistent-design-without-one-component.html"
+    />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../styles.css" />
+    <script src="../analytics.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#article">본문으로 바로가기</a>
+    <header class="site-header" aria-label="상단 내비게이션">
+      <a class="brand" href="../index.html">JSIM</a>
+      <nav class="nav" aria-label="페이지 섹션">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#writing">Writing</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="article" class="article-page" tabindex="-1">
+      <a class="article-back" href="../index.html#writing">← Writing으로 돌아가기</a>
+
+      <article>
+        <header class="article-header">
+          <span class="article-category">Design Decisions / 07</span>
+          <h1 class="article-title">일관된 디자인이 하나의 컴포넌트에서 나오지는 않았다</h1>
+          <p class="article-lead">
+            여행가계에서는 기능별 화면을 만들며 디자인 기준이 조금씩 달라졌습니다.
+            Optimize SaaS에서는 디자인을 맞추려고 뱃지를 하나로 묶었다가 서로 다른 동작까지
+            함께 관리하게 됐습니다. 두 경험은 서로 반대 방향에서 생긴 문제였습니다.
+          </p>
+          <time class="article-date" datetime="2026-09-26">2026.09.26</time>
+        </header>
+
+        <div class="article-body">
+          <p>
+            기능마다 필요한 화면을 따로 만들면 각 흐름에 맞게 고치기 쉽습니다. 비슷한 화면
+            요소를 하나로 묶으면 같은 디자인을 유지하기 편합니다. 두 방법 모두 필요했지만,
+            어느 쪽에 집중하느냐에 따라 놓치는 부분도 달랐습니다.
+          </p>
+
+          <p>
+            여행 정산 앱인 여행가계에서는 기능별 화면을 만드는 동안 디자인의 공통 기준을
+            충분히 챙기지 못했습니다. Optimize SaaS에서는 같은 모양을 유지하려고 뱃지를
+            공통화하면서 화면마다 달랐던 동작을 한 컴포넌트 안에 모으게 됐습니다.
+          </p>
+
+          <h2>기능별로 나누며 달라진 화면의 기준</h2>
+
+          <p>
+            여행가계에서는 여행 생성, 참가자와 회비 등록, 지출 기록, 최종 정산을 각 기능에
+            맞는 화면으로 만들었습니다. 기능을 완성한 뒤 화면을 하나씩 보며 어색한 부분을
+            수정했습니다.
+          </p>
+
+          <p>
+            그런데 아이콘이나 버튼을 개별적으로 바꾸는 것만으로는 전체적인 인상이 쉽게
+            정리되지 않았습니다. 아이콘마다 굵기와 표현 방식이 달랐고, 색상이 맡는 역할도
+            화면마다 조금씩 달랐습니다. 제목과 숫자, 설명의 크기 차이가 일정하지 않았고,
+            같은 행동을 어떤 곳에서는 버튼으로, 다른 곳에서는 아이콘이나 텍스트로 보여주기도
+            했습니다.
+          </p>
+
+          <p>
+            기능별로 화면을 만들다 보니 각 화면 안에서는 자연스러운 선택도 전체 흐름에서는
+            다른 기준처럼 보였습니다. 화면을 이어서 사용하면 서로 다른 시점에 만든 것을
+            모아둔 듯한 느낌이 남았습니다. 기능에 맞게 화면을 나누더라도 색상,
+            타이포그래피, 아이콘, 간격과 행동을 표현하는 방식은 함께 맞춰야 한다는 생각이
+            들었습니다.
+          </p>
+
+          <h2>디자인을 맞추려다 한곳에 모인 동작</h2>
+
+          <p>
+            Optimize SaaS에서는 사용자가 올린 데이터의 컬럼을 뱃지 형태로 보여줬습니다.
+            비슷한 뱃지가 여러 화면에서 필요해 처음에는 하나의 공통 컴포넌트로 관리했습니다.
+            같은 모양을 유지하고 색상과 아이콘, 텍스트 배치를 한곳에서 맞추기 위한
+            선택이었습니다.
+          </p>
+
+          <p>
+            사용하면서 뱃지의 역할이 화면마다 다르다는 점이 드러났습니다. 분석 결과 화면에서는
+            이미 처리된 결과를 읽는 정보였고, 컬럼 설정 화면에서는 상세 설정으로 이어지는
+            입구였습니다. 컬럼 사이의 관계를 설정하는 화면에서는 다른 컬럼과 연결하는 흐름에
+            참여했습니다.
+          </p>
+
+          <p>
+            같은 디자인을 유지하려고 뱃지를 하나로 관리하면서 이 차이도 컴포넌트의 조건으로
+            처리하게 됐습니다. 결과 화면에서는 설정 기능을 비활성화해야 했고, 나머지 화면에서는
+            각각 다른 동작을 허용해야 했습니다. 한 화면의 요구를 반영해 공통 컴포넌트를 수정하면
+            다른 화면의 동작도 함께 확인해야 했습니다. 중복된 표현 코드는 줄었지만, 수정 뒤
+            검토할 범위는 예상보다 넓어졌습니다.
+          </p>
+
+          <p class="article-note">
+            기능을 나눌 때는 화면 사이의 디자인 기준을 놓쳤고, 디자인을 맞추려 할 때는
+            역할이 다른 동작까지 한곳에 모았습니다.
+          </p>
+
+          <h2>디자인의 기준과 기능의 역할을 따로 보기</h2>
+
+          <p>
+            여행가계에서는 기능별 화면을 만들면서도 함께 확인할 디자인 기준이 필요했습니다.
+            색상의 역할과 글자 크기, 아이콘과 간격을 정리하고, 화면별 체크리스트와 기기별
+            스크린샷으로 반복해서 확인하는 편이 도움이 됐을 것입니다.
+          </p>
+
+          <p>
+            Optimize SaaS의 뱃지에서는 기본 형태와 시각적 규칙은 공유하되, 분석 결과를
+            보여주는 일과 컬럼을 설정하는 일은 각자의 동작으로 나누는 편을 검토하게 됐습니다.
+            외형이 같은지보다 상태 변화와 허용하는 행동이 같은지, 한곳의 변경이 다른 곳에도
+            함께 적용되어야 하는지를 살펴볼 필요가 있었습니다.
+          </p>
+
+          <p>
+            한쪽에서는 기능을 나누면서 공통된 모양을 놓쳤고, 다른 쪽에서는 모양을 맞추면서
+            다른 기능까지 묶었습니다. 두 경험을 거치며 화면은 각 기능에 맞게 만들되, 여러
+            화면에 반복되는 디자인 규칙은 함께 확인하는 편이 낫겠다고 생각했습니다. 같은
+            모양의 요소라도 화면에서 맡는 역할이 다르면 동작을 따로 다루는 편이 수정할 때
+            확인해야 할 범위를 줄일 수 있었습니다.
+          </p>
+        </div>
+
+        <footer class="article-footer">
+          <p>만들면서 생긴 질문과 판단을 기록합니다. 상황에 따라 다른 답이 있을 수 있습니다.</p>
+          <a href="./standardizing-repeated-constraints.html">
+            이전 글: 표준화에 반대하면서 표준 라이브러리를 만든 기준 →
+          </a>
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>
