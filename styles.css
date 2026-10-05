@@ -731,6 +731,25 @@ h3 {
   line-height: 1.45;
 }
 
+.other-evidence-product > span {
+  grid-row: 1 / span 3;
+}
+
+.other-evidence-link {
+  grid-column: 2;
+  justify-self: start;
+  margin-top: 4px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.other-evidence-link:hover {
+  text-decoration-thickness: 2px;
+}
+
 .writing-card {
   display: grid;
   grid-template-columns: 120px minmax(0, 1fr) auto;
