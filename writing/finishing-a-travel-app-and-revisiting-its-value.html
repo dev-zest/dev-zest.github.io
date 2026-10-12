@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="총무 한 사람이 관리하는 로컬 여행 정산 앱을 출시한 뒤, Pro 기능보다 먼저 제품의 사용 가치를 다시 고민한 경험을 기록합니다." />
+    <meta name="author" content="JSIM" />
+    <meta name="theme-color" content="#123d37" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:url" content="https://dev-zest.github.io/writing/finishing-a-travel-app-and-revisiting-its-value.html" />
+    <meta property="og:title" content="여행 정산 앱을 완성하고 다시 시작점으로 돌아간 이유 | JSIM" />
+    <meta property="og:description" content="로컬 여행 정산 앱을 출시한 뒤, Pro 기능과 검색 결과를 보며 사용자가 이 앱을 선택할 이유를 다시 고민했습니다." />
+    <meta property="og:image" content="https://dev-zest.github.io/assets/og/travel-app-value-og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="여행 정산 앱을 완성하고 다시 시작점으로 돌아간 이유" />
+    <meta property="article:published_time" content="2026-10-12T21:00:00+09:00" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="여행 정산 앱을 완성하고 다시 시작점으로 돌아간 이유 | JSIM" />
+    <meta name="twitter:description" content="출시한 앱을 사용자가 선택할 이유를 다시 살펴봤습니다." />
+    <meta name="twitter:image" content="https://dev-zest.github.io/assets/og/travel-app-value-og.png" />
+    <title>여행 정산 앱을 완성하고 다시 시작점으로 돌아간 이유 | JSIM</title>
+    <link rel="canonical" href="https://dev-zest.github.io/writing/finishing-a-travel-app-and-revisiting-its-value.html" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../styles.css" />
+    <script src="../analytics.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#article">본문으로 바로가기</a>
+    <header class="site-header" aria-label="상단 내비게이션">
+      <a class="brand" href="../index.html">JSIM</a>
+      <nav class="nav" aria-label="페이지 섹션">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#writing">Writing</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </header>
+    <main id="article" class="article-page" tabindex="-1">
+      <a class="article-back" href="../index.html#writing">← Writing으로 돌아가기</a>
+      <article>
+        <header class="article-header">
+          <span class="article-category">Product Decisions / 08</span>
+          <h1 class="article-title">여행 정산 앱을 완성하고 다시 시작점으로 돌아간 이유</h1>
+          <p class="article-lead">총무 한 사람이 관리하는 로컬 여행 정산 앱을 만들고 출시했습니다. Pro 기능을 고민하고 검색 결과에서 다른 앱들과 나란히 보면서, 사용자가 이 앱을 선택하고 돈을 낼 이유가 무엇인지 다시 생각하게 됐습니다.</p>
+          <time class="article-date" datetime="2026-10-12">2026.10.12</time>
+        </header>
+        <div class="article-body">
+          <p>여행 정산 앱인 여행가계를 만들면서 참가자가 각자 들어와 정보를 입력하는 방식도 이야기했습니다. 여러 사람이 지출을 나눠 기록하고 함께 확인할 수 있다면 편리할 것 같았습니다. 다만 제가 먼저 덜어주고 싶었던 일은 여행 중 돈을 관리하고 마지막에 정산해야 하는 번거로움이었습니다.</p>
+          <p>그래서 총무 한 사람이 참가자와 회비, 지출을 관리하고 정산까지 마칠 수 있는 흐름에 집중했습니다. 이 선택으로 기능의 한 사이클을 만들고 출시까지 진행했지만, Pro 기능을 고민하면서 처음의 질문을 다시 꺼내게 됐습니다.</p>
+
+          <h2>총무 한 사람이 처리할 수 있도록</h2>
+          <p>총무라는 역할을 둔 이유는 누군가 번거로운 일을 맡아 다른 참가자의 수고를 줄이기 위해서였습니다. 참가자 모두가 앱을 설치하고 가입한 뒤 각자 정보를 입력해야 한다면, 정산을 위해 챙겨야 할 일이 오히려 늘어날 수도 있다고 생각했습니다. 처음부터 참가자 참여 기능을 제외한 것은 이런 사용 흐름에 대한 판단이었습니다.</p>
+          <p>서버를 두지 않은 것도 이 선택과 이어져 있었습니다. 총무가 자신의 기기에서 필요한 정보를 입력하면, 계정이나 기기 간 동기화 없이 바로 사용할 수 있습니다. 서버가 붙으면 인증과 운영, 개인정보 처리까지 함께 다뤄야 하므로 첫 제품에서 관리할 범위도 커질 것 같았습니다.</p>
+          <p>로컬 전용 구조는 개발 범위를 줄이는 데 도움이 됐습니다. 동시에 총무 한 사람이 여행 정보를 관리한다는 가정 아래, 사용자의 흐름을 단순하게 유지하기 위한 제약이기도 했습니다. 참가자 참여 기능의 필요성은 실제 사용자 요청으로 확인한 상태는 아니었습니다.</p>
+
+          <h2>기능의 한 사이클을 만들고 출시하다</h2>
+          <p>그 안에서 여행 생성부터 참가자와 회비 등록, 지출 기록, 최종 정산까지 이어지는 기능을 만들었습니다. 각 기능을 따로 구현하는 데서 더 나아가, 앞에서 입력한 정보가 마지막 정산까지 연결되도록 한 사이클을 확인했습니다.</p>
+          <p>비공개 테스트를 거쳐 프로덕션 출시도 마쳤습니다. 다만 출시 전 테스트는 설치와 기능 확인 위주였고, 실제 여행에서 끝까지 사용한 피드백은 아직 받지 못했습니다. 저 역시 실제 여행에 사용해보지는 않은 상태입니다.</p>
+          <p>출시까지 진행하면서 직접 사용할 수 있는 앱은 생겼습니다. 하지만 여행 중 얼마나 편리한지, 총무가 맡는 일을 실제로 얼마나 줄여주는지까지 확인한 것은 아니었습니다. 기능이 동작하는지를 확인한 뒤에도 사용 경험에 대한 질문은 남아 있었습니다.</p>
+
+          <h2>결제할 이유와 선택할 이유</h2>
+          <p>이 차이를 생각하게 된 계기는 Pro 기능을 고민할 때였습니다. PDF, OCR, 통계처럼 추가할 수 있는 기능은 있었습니다. 각각 편리할 수는 있지만, 그 기능을 넣었을 때 사용자가 그만큼의 값을 지불할지는 확신하기 어려웠습니다.</p>
+          <p>처음에는 무료 기능과 유료 기능을 어떻게 나눌지 생각했습니다. 그러다 어떤 기능을 더하면 결제할지를 넘어, 어떻게 해야 돈을 주고도 사고 싶은 앱이 될지 묻게 됐습니다. 추가 기능의 목록을 정하는 동안 앱이 제공하려는 가치부터 다시 살펴보게 된 셈입니다.</p>
+          <p>출시 후에는 제 앱을 찾아보려고 Google Play에서 ‘여행가계부’ 같은 말로 검색했습니다. 비슷한 앱이 많이 나왔습니다. 처음 만들 때도 여러 앱을 조사하며 차별점을 고민했지만, 출시된 앱을 다른 앱들과 나란히 보는 느낌은 달랐습니다.</p>
+          <p>만드는 동안에는 왜 이 기능을 넣고 다른 기능을 제외했는지 알고 있었습니다. 하지만 처음 보는 사람은 그런 과정을 모른 채 여러 앱 중 하나를 골라야 합니다. 그 시선에서 봤을 때, 제가 생각한 차별점이 앱의 소개와 화면에서도 충분히 드러나는지 다시 궁금해졌습니다.</p>
+          <p class="article-note">다르게 만들려고 했던 이유가, 처음 보는 사람에게도 이 앱을 선택할 이유로 보이는지는 별개의 질문이었습니다.</p>
+
+          <h2>다음에 확인할 것</h2>
+          <p>이 질문에 답하기 위해 처음 제외한 참가자 참여 기능을 바로 넣어야 하는지는 아직 모르겠습니다. 여러 사람이 함께 입력하는 편이 편리한지, 총무 한 사람이 처리하는 방식이 여행에 더 잘 맞는지는 실제 사용 과정에서 확인할 필요가 있습니다. 서버를 붙여 가능한 일이 늘어나더라도, 처음 줄이려던 가입과 관리의 수고도 함께 살펴봐야 합니다.</p>
+          <p>지금은 실제 여행에서 총무가 어떤 일을 반복하고, 어느 순간 앱이 도움이 되며, 어디에서 다시 다른 도구를 찾는지 알고 싶습니다. 다음 여행에도 사용할 생각이 드는지까지 확인할 수 있다면, 기능을 더할 이유도 조금 더 구체적으로 정할 수 있을 것 같습니다.</p>
+          <p>앱을 사용하기 전의 인상도 함께 확인하고 싶습니다. 소개와 화면만 보고 누구를 위한 앱인지, 어떤 수고를 줄여주는지 이해할 수 있는지 살펴볼 필요가 있습니다. 검색 결과에서 차별점이 충분히 드러났는지와 실제 여행에서 유용한지는 아직 확인해야 할 서로 다른 질문으로 남아 있습니다.</p>
+          <p>다시 시작점으로 돌아간 것은 처음 정한 제약을 모두 바꾸겠다는 뜻은 아닙니다. 한 사이클을 만들고 출시했기 때문에, 이제 그 선택이 실제 여행에서 어떤 가치를 주는지 확인할 수 있게 됐습니다. 처음에는 무엇을 만들 수 있는지에 집중했다면, 지금은 만들어진 앱을 사용자가 왜 선택할지 살펴볼 차례라고 생각합니다.</p>
+        </div>
+        <footer class="article-footer">
+          <p>만들면서 생긴 질문과 판단을 기록합니다. 상황에 따라 다른 답이 있을 수 있습니다.</p>
+          <a href="./consistent-design-without-one-component.html">이전 글: 일관된 디자인이 하나의 컴포넌트에서 나오지는 않았다 →</a>
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>
