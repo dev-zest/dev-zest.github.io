@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="부분 배포에서 서버 코드는 업데이트됐지만 새 API의 접속 경로는 반영되지 않았던 경험과, 배포 후 확인할 범위를 돌아봅니다." />
+    <meta name="author" content="JSIM" />
+    <meta name="theme-color" content="#123d37" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:url" content="https://dev-zest.github.io/writing/partial-deployment-missing-route.html" />
+    <meta property="og:title" content="서버 코드는 업데이트됐는데 새 API 경로는 반영되지 않았다 | JSIM" />
+    <meta property="og:description" content="부분 배포에서 서버 코드는 바뀌었지만 접속 경로 설정은 빠졌던 경험과, 배포 후 확인할 범위를 돌아봤습니다." />
+    <meta property="og:image" content="https://dev-zest.github.io/assets/og/partial-deployment-route-og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="서버 코드는 업데이트됐는데 새 API 경로는 반영되지 않았다" />
+    <meta property="article:published_time" content="2026-10-26T12:15:58+09:00" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="서버 코드는 업데이트됐는데 새 API 경로는 반영되지 않았다 | JSIM" />
+    <meta name="twitter:description" content="코드와 접속 경로가 함께 반영되지 않았던 부분 배포의 확인 범위를 돌아봤습니다." />
+    <meta name="twitter:image" content="https://dev-zest.github.io/assets/og/partial-deployment-route-og.png" />
+    <title>서버 코드는 업데이트됐는데 새 API 경로는 반영되지 않았다 | JSIM</title>
+    <link rel="canonical" href="https://dev-zest.github.io/writing/partial-deployment-missing-route.html" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../styles.css?v=20261006" />
+    <script src="../analytics.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#article">본문으로 바로가기</a>
+    <header class="site-header" aria-label="상단 내비게이션">
+      <a class="brand" href="../index.html">JSIM</a>
+      <nav class="nav" aria-label="페이지 섹션">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#writing">Writing</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </header>
+    <main id="article" class="article-page" tabindex="-1">
+      <a class="article-back" href="../index.html#writing">← Writing으로 돌아가기</a>
+      <article>
+        <header class="article-header">
+          <span class="article-category">Deployment Decisions / 09</span>
+          <h1 class="article-title">서버 코드는 업데이트됐는데 새 API 경로는 반영되지 않았다</h1>
+          <p class="article-lead">배포할 서버를 고르는 데 집중하면서, 그 서버와 함께 바뀌어야 할 설정을 놓쳤습니다. 서버 코드는 새 버전으로 바뀌었지만 접속 경로는 이전 상태로 남았던 경험을 돌아봤습니다.</p>
+          <time class="article-date" datetime="2026-10-26">2026.10.26</time>
+        </header>
+        <div class="article-body">
+          <p>여러 서버 프로그램을 나누어 운영하던 프로젝트에서 랭킹 API를 추가하면서 두 곳을 수정했습니다. 서버에는 요청을 처리하는 코드를 넣었고, 운영 설정에는 외부 요청을 해당 서버로 연결하는 경로를 추가했습니다.</p>
+          <p>두 변경 모두 저장소에 들어가 있었지만, 부분 배포에서는 하나만 반영됐습니다. 서버 코드는 새 버전으로 바뀌었지만 접속 경로 설정은 이전 상태로 남았습니다. 서버에는 새 API가 있는데, 외부에서 그 API로 요청을 보내는 길이 연결되지 않은 것입니다.</p>
+
+          <h2>배포할 서버만 고르다가 빠진 것</h2>
+          <p>일부 서버의 코드만 수정했을 때는 전체가 아니라 필요한 서버만 선택해 배포할 수 있도록 구성했습니다. 변경하지 않은 서버까지 매번 업데이트할 필요는 없었습니다.</p>
+          <p>당시 부분 배포 스크립트는 선택한 서버의 Deployment만 적용하도록 되어 있었습니다. 서버 프로그램을 새 버전으로 실행하는 설정은 반영했지만, 외부 요청을 연결하는 Ingress 설정은 배포 대상에서 빠져 있었습니다.</p>
+          <p>부분 배포를 구성할 때는 어떤 서버를 업데이트할지에 집중했습니다. 변경하지 않은 서버까지 배포하지 않도록 선택한 서버의 Deployment만 적용했지만, 그 서버와 함께 바뀌어야 할 설정까지는 충분히 살펴보지 못했습니다. Ingress를 의도적으로 제외한 것이 아니라, 배포할 서버를 고르는 데 집중하면서 놓친 부분이었습니다.</p>
+          <p>기존 접속 경로를 그대로 사용하는 코드 변경에서는 이 차이가 드러나지 않을 수 있었습니다. 하지만 랭킹 API를 추가할 때는 서버 코드뿐 아니라 접속 경로도 함께 바뀌어야 했습니다. 스크립트는 서버만 업데이트했고, 저장소에서 수정한 경로 설정은 운영 환경에 반영하지 않았습니다. 그 결과 외부 요청은 새 API로 연결되지 않았습니다.</p>
+
+          <h2>배포할 서버와 운영 설정을 구분하기</h2>
+          <p>수정할 때도 부분 배포 기능은 유지했습니다. 필요한 서버만 업데이트한다는 목적 자체를 바꿀 필요는 없었기 때문입니다.</p>
+          <p>대신 설정을 고르는 기준을 바꿨습니다. 선택한 서버의 Deployment만 남기는 것이 아니라, 선택하지 않은 서버의 Deployment만 제외하도록 했습니다. 이렇게 하면 서버의 업데이트 대상은 좁게 유지하면서도, Ingress 같은 나머지 운영 설정은 함께 반영할 수 있었습니다.</p>
+          <p>이 변경으로 부분 배포에서 빠지던 Service, Secret, ConfigMap도 적용 대상에 포함됐습니다. ‘어떤 서버를 교체할지’와 ‘어떤 설정을 운영 환경에 반영할지’를 같은 조건 하나로 처리하지 않게 된 셈입니다.</p>
+          <p>물론 설정을 함께 적용하는 만큼, 다른 서버에도 영향을 주는 변경이 있는지는 검토해야 합니다. 부분 배포를 한다고 해서 선택한 서버 밖의 변경을 살펴보지 않아도 되는 것은 아니었습니다.</p>
+
+          <h2>새 코드가 있다는 것만으로는 충분하지 않았다</h2>
+          <p>이번 문제는 새 API의 구현이 빠진 것이 아니었습니다. 필요한 코드와 설정은 저장소에 있었지만, 배포 과정에서 설정 일부가 운영 환경으로 옮겨지지 않았습니다.</p>
+          <p>돌아보면 변경하지 않은 서버를 배포하지 않는 데 집중하면서, 업데이트할 서버에 필요한 설정도 함께 살펴봐야 한다는 점을 놓쳤습니다. 새 API와 접속 경로를 함께 추가하면서 배포 범위에 빠진 부분이 드러났습니다.</p>
+          <p class="article-note">변경하지 않은 서버를 업데이트하지 않는 것과, 코드 외의 운영 설정을 반영하지 않는 것은 다른 선택이었습니다.</p>
+          <p>변경한 서버만 배포하는 방식은 유지할 수 있었습니다. 다만 그 범위를 좁히는 과정에서 필요한 설정까지 빠뜨리지 않도록, 부분 배포가 무엇을 반영해야 하는지 다시 정하게 됐습니다.</p>
+          <p>기능 단위의 테스트는 각 서버 프로그램에서 관리하고 있었습니다. 다만 개별 기능을 확인하는 테스트와, 배포 후 외부 요청이 해당 기능까지 도달하는지 확인하는 것은 별개의 일이었습니다.</p>
+          <p>돌아보면 새 API를 실제 외부 주소로 호출해보는 절차가 있었다면, 서버 코드는 업데이트됐지만 접속 경로는 반영되지 않은 상황을 더 일찍 발견할 수 있었을 것입니다. 배포 설정을 수정하는 것뿐 아니라, 개별 기능의 테스트에서 확인하지 못하는 연결 과정도 배포 후 점검할 필요가 있겠다는 생각이 들었습니다.</p>
+        </div>
+        <footer class="article-footer">
+          <p>만들면서 생긴 질문과 판단을 기록합니다. 상황에 따라 다른 답이 있을 수 있습니다.</p>
+          <a href="./finishing-a-travel-app-and-revisiting-its-value.html">이전 글: 여행 정산 앱을 완성하고 다시 시작점으로 돌아간 이유 →</a>
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>
