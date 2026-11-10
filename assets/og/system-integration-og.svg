@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#e9eee9"/>
+  <rect x="56" y="54" width="1088" height="522" rx="20" fill="#ffffff" stroke="#123d37" stroke-opacity=".18"/>
+  <text x="84" y="105" fill="#1f6f68" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="18" font-weight="700" letter-spacing="2.1">WRITING / SYSTEM INTEGRATION 10</text>
+  <text x="84" y="204" fill="#171717" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="44" font-weight="700">
+    <tspan x="84" dy="0">두 시스템을 연결하되,</tspan>
+    <tspan x="84" dy="66">장애까지 이어지지</tspan>
+    <tspan x="84" dy="66">않도록</tspan>
+  </text>
+  <text x="87" y="448" fill="#62615c" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="22">정보의 전달 방향과 반복 요청의 처리 기준을 정했습니다.</text>
+  <g transform="translate(812 144)" font-family="Menlo, Consolas, monospace">
+    <rect width="300" height="236" rx="16" fill="#123d37"/>
+    <text x="26" y="41" fill="#9fd8ce" font-size="14" font-weight="700">SYSTEM INTEGRATION</text>
+    <text x="26" y="91" fill="#f7f7f3" font-size="17">SEND INFORMATION</text>
+    <line x1="26" y1="111" x2="274" y2="111" stroke="#9fd8ce" stroke-opacity=".28"/>
+    <text x="26" y="147" fill="#f7f7f3" font-size="17">APPLY WITH RULES</text>
+    <line x1="26" y1="167" x2="274" y2="167" stroke="#9fd8ce" stroke-opacity=".28"/>
+    <text x="26" y="203" fill="#9fd8ce" font-size="17">READ THE RESULT</text>
+  </g>
+  <text x="84" y="540" fill="#1f6f68" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="18">JSIM · Product Systems Engineer</text>
+</svg>
