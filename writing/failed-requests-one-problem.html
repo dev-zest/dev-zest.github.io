@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="기능을 설계할 때 살폈던 업무의 맥락을 실패 기록에도 담아, 실패한 요청과 해결할 문제를 나눠 본 경험입니다." />
+    <meta name="author" content="JSIM" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#123d37" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:url" content="https://dev-zest.github.io/writing/failed-requests-one-problem.html" />
+    <meta property="og:title" content="실패한 요청은 열 건, 해결할 문제는 한 건 | JSIM" />
+    <meta property="og:description" content="기능을 설계할 때 살폈던 업무의 맥락을 실패 기록에도 담아, 실패한 요청과 해결할 문제를 나눠 본 경험입니다." />
+    <meta property="og:image" content="https://dev-zest.github.io/assets/og/failed-requests-one-problem-og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="실패한 요청은 열 건, 해결할 문제는 한 건" />
+    <meta property="article:published_time" content="2026-12-07" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="실패한 요청은 열 건, 해결할 문제는 한 건 | JSIM" />
+    <meta name="twitter:description" content="기능을 설계할 때 살폈던 업무의 맥락을 실패 기록에도 담아, 실패한 요청과 해결할 문제를 나눠 본 경험입니다." />
+    <meta name="twitter:image" content="https://dev-zest.github.io/assets/og/failed-requests-one-problem-og.png" />
+    <title>실패한 요청은 열 건, 해결할 문제는 한 건 | JSIM</title>
+    <link rel="canonical" href="https://dev-zest.github.io/writing/failed-requests-one-problem.html" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../styles.css?v=20261111-writing" />
+    <style>
+      .article-body a {
+        color: var(--accent-dark);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+    </style>
+    <script src="../analytics.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#article">본문으로 바로가기</a>
+    <header class="site-header" aria-label="상단 내비게이션">
+      <a class="brand" href="../index.html">JSIM</a>
+      <nav class="nav" aria-label="페이지 섹션">
+        <a href="../index.html#work">Work</a>
+        <a href="./index.html">Writing</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </header>
+    <main id="article" class="article-page" tabindex="-1">
+      <a class="article-back" href="./index.html">Writing으로 돌아가기</a>
+      <article>
+        <header class="article-header">
+          <span class="article-category">Engineering Practice / 12</span>
+          <h1 class="article-title">실패한 요청은 열 건, 해결할 문제는 한 건</h1>
+          <p class="article-lead">실패가 몇 번 일어났는지와 아직 무엇을 해결해야 하는지는 다른 질문이었습니다.</p>
+          <time class="article-date" datetime="2026-12-07">2026.12.07</time>
+        </header>
+        <div class="article-body">
+          <p>기능을 만들 때는 그 기능으로 누가 어떤 일을 하려는지부터 생각합니다. 누가 이용권을 구매하고, 어떤 때에 이용권이 차감되는지 알아야 기능을 만들 수 있기 때문입니다. 그런데 실패를 기록할 때는 어느 요청에서 어떤 오류가 났는지부터 생각하게 됩니다. 기능을 설계할 때 살폈던 업무의 맥락을, 실패를 기록할 때도 같은 만큼 살펴봤는지는 돌아보게 됐습니다.</p>
+
+          <h2>실패한 요청과 해결할 문제</h2>
+          <p>한 서비스에서는 기관이 저희에게서 이용권을 미리 구매했습니다. 남은 이용권이 없으면 이용 요청을 처리할 수 없었습니다. 이 기능을 만들면서, 요청이 실패하면 그 자리에서 이유를 알려주는 것 외에도 나중에 무엇을 확인할 수 있어야 할지 생각했습니다.</p>
+          <p>예를 들어 이용권이 소진된 기관에서 요청을 열 번 보내면, 실패한 요청은 열 건입니다. 하지만 요청을 하나씩 들여다봐도 해야 할 일은 달라지지 않습니다. 그 기관에 이용권이 없는 문제를 해결하면 됩니다.</p>
+          <p>그래서 같은 기관에서 같은 이유로 실패하면 새 항목을 추가하는 대신, 기존 기록의 횟수를 올렸습니다. 몇 번 실패했는지는 남기되, 같은 이유로 조치해야 할 일이 여러 건처럼 보이지 않게 했습니다.</p>
+
+          <h2>무엇을 같은 문제로 볼까</h2>
+          <p>같은 기관에서 실패했더라도 이유가 다르면 따로 남겼습니다. 필요한 정보가 등록되지 않은 경우에는 등록 상태를 확인해야 하고, 이용권이 소진된 경우에는 이용권을 보충해야 했습니다. 둘 다 같은 기능에서 나온 실패였지만, 그다음에 할 일은 달랐습니다.</p>
+          <p>환자 정보를 이 기록에 넣지 않은 것도 같은 이유였습니다. 이 기록을 보는 사람이 확인해야 할 것은 어느 환자의 요청이 실패했는지가 아니라, 어느 기관에 어떤 문제가 남아 있는지였습니다.</p>
+          <p>나중에 찾아보니 <a href="https://docs.sentry.io/concepts/data-management/event-grouping/">Sentry의 이슈 그룹화</a>에도 여러 오류를 하나의 이슈로 묶어 보는 방식이 있었습니다. 이번 작업에서 제가 묶는 기준으로 삼은 건 오류 메시지가 얼마나 비슷한지가 아니라, <strong>같은 조치로 해결할 수 있는 문제인지</strong>였습니다.</p>
+          <p>요청 단위의 로그는 특정 요청에서 무슨 일이 있었는지 확인하는 데 필요합니다. 다만 아직 어떤 문제가 남아 있는지 보려는 사람에게는, 그 로그를 한 줄씩 읽는 것이 꼭 좋은 출발점은 아니었습니다.</p>
+          <p>기능을 설계할 때 누가 어떤 일을 하려는지 살폈듯, 실패를 기록할 때도 그다음에 할 일을 생각했습니다. 어떤 요청이 실패했는지뿐 아니라, <strong>아직 무엇을 해결해야 하는지</strong>가 보이는 기록을 남기고 싶었습니다.</p>
+        </div>
+        <footer class="article-footer">
+          <p>만들면서 생긴 질문과 판단을 기록합니다. 상황에 따라 다른 답이 있을 수 있습니다.</p>
+          <a href="./recording-decisions-for-later.html">이전 글: 경험을 다음 판단에 쓸 수 있도록 남기기</a>
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>
